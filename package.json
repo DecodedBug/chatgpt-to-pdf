@@ -1,0 +1,22 @@
+{
+  "name": "chatgpt-to-pdf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome and Brave extension that saves a ChatGPT chat as a clean PDF.",
+  "license": "MIT",
+  "author": "DecodedBug",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DecodedBug/chatgpt-to-pdf.git"
+  },
+  "scripts": {
+    "test": "node --test tests/expr.test.js tests/export.test.js",
+    "screenshots": "node scripts/screenshots.js"
+  },
+  "devDependencies": {
+    "puppeteer": "^26.0.0"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+
+*.png binary
+*.woff2 binary
+
+# keep GitHub's language statistics about this project's own code
+extension/vendor/** linguist-vendored

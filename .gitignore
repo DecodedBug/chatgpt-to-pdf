@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# Exported chats and raw chat data are private: never commit them
+*.pdf
+chatgpt-raw-chat*.json

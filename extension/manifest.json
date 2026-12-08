@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT to PDF",
+  "version": "1.0.0",
+  "description": "Save a whole ChatGPT chat, or just the messages you pick, as a clean PDF.",
+  "homepage_url": "https://github.com/DecodedBug/chatgpt-to-pdf",
+  "permissions": ["scripting"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://*.oaiusercontent.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Save this chat as PDF",
+    "default_icon": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+  },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}

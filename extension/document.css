@@ -1,0 +1,271 @@
+/* Look of the document itself (preview and PDF). Matches the sample screenshot:
+   A4, Times New Roman 12pt, line spacing 1.75, 20mm side margins. */
+#sheet {
+  --size: 12pt;
+  font-family: "Times New Roman", Times, "Liberation Serif", "Nirmala UI", serif;
+  font-size: var(--size);
+  line-height: 1.75;
+  color: #111;
+  overflow-wrap: break-word;
+}
+
+#sheet .doc-title { font-size: 1.5em; margin: 0 0 1em; line-height: 1.35; }
+.body > :first-child, .body > .part:first-child > :first-child { margin-top: 0; }
+.body > :last-child, .body > .part:last-child > :last-child { margin-bottom: 0; }
+
+#sheet p { margin: 0 0 1em; }
+#sheet h1, #sheet h2, #sheet h3, #sheet h4, #sheet h5, #sheet h6 {
+  line-height: 1.4;
+  margin: 1.5em 0 0.55em;
+  font-weight: bold;
+  break-after: avoid;
+}
+#sheet h1 { font-size: 1.5em; }
+#sheet h2 { font-size: 1.25em; margin-bottom: 0.45em; }
+#sheet h3 { font-size: 1.125em; }
+#sheet h4, #sheet h5, #sheet h6 { font-size: 1em; }
+
+#sheet ul, #sheet ol { margin: 0 0 1em; padding-left: 1.8em; }
+#sheet li > ul, #sheet li > ol { margin: 0; }
+#sheet li > p { margin: 0; }
+#sheet li input[type="checkbox"] { margin: 0 0.4em 0 0; }
+
+#sheet blockquote {
+  margin: 0 0 1em;
+  padding: 0.15em 0 0.15em 1.25em;
+  border-left: 3pt solid #dcdcdc;
+  line-height: 1.5;
+}
+#sheet p:has(+ blockquote) { margin-bottom: 0.75em; }
+#sheet blockquote > :last-child { margin-bottom: 0; }
+
+#sheet hr { border: 0; border-top: 0.75pt solid #d8d8d8; margin: 1.5em 0; }
+#sheet a { color: #0b57d0; text-decoration: none; }
+#sheet img { max-width: 100%; max-height: 230mm; height: auto; display: block; margin: 0 0 1em; break-inside: avoid; }
+
+#sheet code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.88em;
+  background: #f2f2f2;
+  padding: 0.05em 0.3em;
+  border-radius: 3px;
+}
+#sheet pre {
+  margin: 0 0 1em;
+  padding: 0.8em 1em;
+  background: #f6f8fa;
+  border: 0.75pt solid #e3e5e8;
+  border-radius: 6px;
+  line-height: 1.45;
+  white-space: pre-wrap;      /* long code lines wrap instead of being cut off */
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+}
+#sheet pre code { background: none; padding: 0; border-radius: 0; }
+
+#sheet table { width: 100%; border-collapse: collapse; margin: 0 0 1em; line-height: 1.45; }
+#sheet th, #sheet td { border: 0.75pt solid #ccc; padding: 0.35em 0.6em; vertical-align: top; }
+#sheet th:not([align]) { text-align: left; } /* keep right/centre aligned columns */
+#sheet th { background: #f3f3f3; }
+#sheet tr { break-inside: avoid; }
+
+#sheet .katex { font-size: 1.05em; }
+#sheet .katex-display { margin: 0.8em 0; }
+
+/* ChatGPT's boxes, badges and checklists */
+#sheet .ui-border {
+  border: 0.75pt solid #dcdcdc;
+  border-radius: 8px;
+  padding: 0.8em 1em;
+  margin: 0 0 1em;
+  box-decoration-break: clone;
+}
+#sheet .ui-border > :last-child { margin-bottom: 0; }
+#sheet .ui-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6em; margin: 0 0 0.5em; }
+#sheet .ui-row > p { margin: 0; }
+#sheet .ui-between { justify-content: space-between; }
+#sheet .ui-end { justify-content: flex-end; }
+#sheet .ui-row.ui-center { justify-content: center; }
+#sheet .ui-center { text-align: center; }
+#sheet .ui-filled { border-radius: 6px; padding: 0.45em 0.7em; margin: 0 0 0.4em; }
+#sheet .ui-filled > p, #sheet .ui-center > p { margin: 0; }
+#sheet .ui-grid { display: grid; gap: 8px; margin: 0.4em 0 0.8em; break-inside: avoid; }
+#sheet .ui-grid .ui-filled { margin: 0; }
+#sheet u { text-underline-offset: 0.18em; text-decoration-thickness: 0.06em; }
+#sheet .ui-title { font-size: 1.35em; font-weight: bold; }
+#sheet .ui-bold { font-weight: bold; }
+#sheet span.ui-secondary { color: #666; }
+#sheet .ui-text.ui-success, #sheet .ui-title.ui-success { background: none; }
+#sheet .ui-text.ui-info, #sheet .ui-title.ui-info,
+#sheet .ui-text.ui-warning, #sheet .ui-title.ui-warning,
+#sheet .ui-text.ui-danger, #sheet .ui-title.ui-danger { background: none; }
+/* task lists: a clear tick box instead of a bullet */
+#sheet li:has(> input[type="checkbox"]), #sheet li:has(> p:first-child > input[type="checkbox"]) { list-style: none; }
+#sheet li > input[type="checkbox"], #sheet li > p > input[type="checkbox"] {
+  appearance: none;
+  width: 0.85em;
+  height: 0.85em;
+  margin: 0 0.5em 0 -1.35em;
+  vertical-align: -0.05em;
+  border: 0.9pt solid #8a8a90;
+  border-radius: 3px;
+}
+#sheet li > input[type="checkbox"]:checked, #sheet li > p > input[type="checkbox"]:checked {
+  border-color: #1b64be;
+  background: #1b64be url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3 4.7-5' fill='none' stroke='white' stroke-width='1.8'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+
+/* cards, lists, tables and controls inside replies */
+/* same sizing on paper as on screen, so padded boxes never stick out */
+#sheet [class*="ui-"] { box-sizing: border-box; }
+#sheet .ui-shape { margin: 0; overflow: hidden; }
+#sheet .ui-shape.ui-bar { margin: 0.4em 0 0.7em; }
+#sheet .ui-row > .ui-shape { margin: 0; }
+#sheet .ui-block.ui-center { text-align: center; }
+#sheet .ui-row > .ui-card { flex: 1 1 40%; margin: 0; }
+#sheet .ui-row > .ui-col { margin: 0; }
+#sheet .ui-col > p, #sheet .ui-card > p, #sheet .ui-grid p { margin: 0 0 0.25em; }
+#sheet .ui-icon { vertical-align: -0.15em; }
+#sheet .ui-size-xs, #sheet .ui-size-sm { font-size: 0.85em; }
+#sheet .ui-title.ui-size-sm { font-size: 1em; }
+#sheet .ui-title.ui-size-md { font-size: 1.1em; }
+#sheet .ui-title.ui-size-lg { font-size: 1.2em; }
+#sheet .ui-title.ui-size-xl { font-size: 1.35em; }
+#sheet .ui-title.ui-size-2xl { font-size: 1.6em; }
+#sheet .ui-block { display: block; }
+#sheet .ui-mark-yellow { background: #fff3a3; }
+#sheet .ui-mark-green { background: #c9f2d2; }
+#sheet .ui-mark-blue { background: #cfe5ff; }
+#sheet .ui-discovery { background: #ece4fd; color: #5b3cc4; }
+#sheet .ui-dark { color: #fff; }
+#sheet .ui-button {
+  display: inline-block;
+  padding: 0 0.9em;
+  border: 0.75pt solid #c4c4c8;
+  border-radius: 99px;
+  font-size: 0.9em;
+}
+#sheet .ui-button.ui-block { display: block; text-align: center; }
+#sheet .ui-popover-content, #sheet .ui-case {
+  border-left: 2pt solid #dcdcdc;
+  padding-left: 1em;
+  margin: 0.3em 0 0.9em;
+}
+#sheet .ui-case-label { font-size: 0.85em; color: #666; font-style: italic; }
+#sheet .ui-popover-content > :last-child, #sheet .ui-case > :last-child { margin-bottom: 0; }
+
+#sheet .ui-table td { vertical-align: middle; }
+#sheet .ui-table td > p, #sheet .ui-table th > p { margin: 0; }
+#sheet .ui-table th.ui-section { text-align: left; }
+
+#sheet .ui-list > li > p, #sheet .ui-timeline > li > p { margin: 0 0 0.2em; }
+#sheet ul.ui-list, #sheet ol.ui-list { margin: 0 0 0.6em; }
+#sheet .ui-list .ui-list { margin: 0; }
+#sheet ol.ui-timeline, #sheet ul.ui-timeline { margin-left: 0.4em; padding-left: 1.8em; border-left: 1.5pt solid #dcdcdc; }
+#sheet .ui-timeline > li { margin-bottom: 0.7em; break-inside: avoid; }
+
+#sheet .ui-choices { display: flex; flex-wrap: wrap; gap: 0.4em; margin: 0 0 0.8em; }
+#sheet .ui-choice { padding: 0 0.9em; border: 0.75pt solid #d0d0d4; border-radius: 99px; font-size: 0.92em; }
+#sheet .ui-choice.ui-selected { background: #222; border-color: #222; color: #fff; }
+
+#sheet .ui-radio, #sheet .ui-checkbox { display: flex; gap: 0.6em; break-inside: avoid; }
+#sheet .ui-radio > p, #sheet .ui-checkbox > p { margin: 0; }
+#sheet .ui-radio::before {
+  content: "";
+  flex: none;
+  width: 0.75em;
+  height: 0.75em;
+  margin-top: 0.45em;
+  border: 0.75pt solid #999;
+  border-radius: 50%;
+}
+#sheet .ui-radio.ui-selected::before { border: 0.25em solid #1b64be; width: 0.35em; height: 0.35em; }
+#sheet .ui-checkbox.ui-selected::before { background: #1b64be; border-color: #1b64be; }
+
+#sheet .ui-bar { height: 8px; background: #e8e8ea; border-radius: 99px; overflow: hidden; margin: 0.4em 0 0.7em; }
+#sheet .ui-bar-fill { height: 100%; background: #16a34a; border-radius: 99px; }
+#sheet .ui-slider .ui-bar-fill { background: #257de0; }
+
+#sheet .ui-input {
+  border: 0.75pt solid #c9c9ce;
+  border-radius: 6px;
+  padding: 0.25em 0.7em;
+  margin: 0.2em 0 0.7em;
+  white-space: pre-wrap;
+}
+#sheet .ui-input.ui-empty { color: #999; }
+
+/* pictures are often diagrams: always show the whole thing, never crop */
+#sheet img.ui-photo { width: 100%; max-height: 80mm; object-fit: contain; border-radius: 8px; margin: 0 0 0.6em; }
+#sheet .ui-row > div > :last-child { margin-bottom: 0; }
+#sheet .ui-grid img.ui-photo { height: 38mm; }
+#sheet .ui-placeholder { border: 0.75pt dashed #bbb; border-radius: 8px; padding: 1.5em 1em; color: #666; text-align: center; margin: 0 0 0.8em; }
+#sheet .ui-drawing, #sheet .diagram { margin: 0 0 1em; text-align: center; break-inside: avoid; }
+#sheet .ui-drawing svg { max-width: 100%; height: auto; }
+#sheet .diagram svg { max-width: 100%; max-height: 210mm; height: auto; }
+
+#sheet .chart { margin: 0 0 1em; break-inside: avoid; font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.4; }
+#sheet .chart-title { font-weight: 600; }
+#sheet .chart-note { color: #666; font-size: 0.85em; }
+#sheet .chart-plot { display: block; width: 100%; height: auto; }
+#sheet .chart .tick { font-size: 11px; fill: #666; }
+#sheet .chart .value { font-size: 11px; fill: #191919; font-weight: 600; }
+#sheet .chart-pie-wrap { display: flex; align-items: center; gap: 2em; margin-top: 0.5em; }
+#sheet .chart-pie { width: 55mm; height: 55mm; flex: none; }
+#sheet .chart-pie-wrap .chart-legend { flex-direction: column; }
+#sheet .chart-legend { display: flex; flex-wrap: wrap; gap: 0.3em 1.2em; font-size: 0.85em; }
+#sheet .chart-legend i { display: inline-block; width: 0.7em; height: 0.7em; border-radius: 2px; margin-right: 0.4em; }
+#sheet .chart table { font-size: 0.85em; margin: 0.6em 0 0; }
+
+/* a short box or a lead-in line should not be cut off from what follows */
+#sheet .keep-together { break-inside: avoid; }
+#sheet .lead { break-after: avoid; }
+#sheet .ui-badge {
+  display: inline-block;
+  padding: 0 0.7em;
+  border-radius: 99px;
+  background: #ececec;
+  font-size: 0.85em;
+  font-weight: bold;
+}
+#sheet .ui-success { background: #dcf5e4; color: #12753a; }
+#sheet .ui-info { background: #dcedff; color: #0b63c5; }
+#sheet .ui-warning { background: #fdf0d5; color: #92600a; }
+#sheet .ui-danger { background: #fde2e1; color: #b3261e; }
+#sheet .ui-caption { color: #666; font-size: 0.9em; }
+#sheet .ui-checkbox { display: flex; gap: 0.6em; break-inside: avoid; }
+#sheet .ui-checkbox::before {
+  content: "";
+  flex: none;
+  width: 0.75em;
+  height: 0.75em;
+  margin-top: 0.45em;
+  border: 0.75pt solid #999;
+  border-radius: 50%;
+}
+#sheet .ui-checkbox > p { margin: 0; }
+
+.msg { margin: 0 0 1.6em; }
+.msg.user .body {
+  background: #f4f4f4;
+  border-radius: 8px;
+  padding: 0.6em 1em;
+  box-decoration-break: clone;
+}
+.msg.user .text { white-space: pre-wrap; }
+.msg .file { font-style: italic; color: #555; }
+.role { display: none; font-weight: bold; margin-bottom: 0.3em; break-after: avoid; }
+#sheet.labels .role { display: block; }
+#sheet.dividers .msg.selected ~ .msg.selected { border-top: 0.75pt solid #d8d8d8; padding-top: 1.6em; }
+
+@media print {
+  #sidebar, #notice, .pick { display: none !important; }
+  html, body { margin: 0; padding: 0; background: #fff; height: auto; overflow: visible; display: block; }
+  #preview { overflow: visible; height: auto; padding: 0; display: block; }
+  #sheet { width: auto; max-width: none; padding: 0; margin: 0; box-shadow: none; min-height: 0; }
+  .msg { content-visibility: visible; }
+  .msg:not(.selected) { display: none; }
+  .msg.last-selected { margin-bottom: 0; }
+  #sheet.new-page .msg.assistant.selected ~ .msg.assistant.selected { break-before: page; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

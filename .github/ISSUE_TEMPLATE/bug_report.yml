@@ -1,0 +1,32 @@
+name: Bug report
+description: Something looks wrong in the PDF, or the export fails
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Please do not attach raw chat data or a full exported PDF.** Issues are public, and those files contain your whole conversation. A cropped screenshot or a small made-up example is enough.
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong?
+      description: What did you expect, and what did you get instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce it?
+      description: A prompt that makes ChatGPT produce the same kind of content is ideal.
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Crop out anything private.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Brave 1.90 / Chrome 150
+    validations:
+      required: true

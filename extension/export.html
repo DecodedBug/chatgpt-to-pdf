@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ChatGPT to PDF</title>
+  <link rel="stylesheet" href="vendor/katex.min.css">
+  <link rel="stylesheet" href="vendor/github.min.css">
+  <link rel="stylesheet" href="document.css">
+  <link rel="stylesheet" href="app.css">
+  <style id="page-style"></style>
+</head>
+<body>
+  <aside id="sidebar">
+    <button id="save" type="button" disabled>Save as PDF</button>
+    <div id="count">Loading chat…</div>
+
+    <label class="field">File name
+      <input id="title" type="text" spellcheck="false">
+    </label>
+
+    <div class="presets">
+      <button type="button" data-preset="all">All</button>
+      <button type="button" data-preset="ai">AI only</button>
+      <button type="button" data-preset="user">Mine only</button>
+      <button type="button" data-preset="none">None</button>
+    </div>
+
+    <details class="options">
+      <summary>Layout options</summary>
+      <div class="options-body">
+        <label class="option">Page numbers <input type="checkbox" class="switch" data-option="numbers"></label>
+        <label class="option">Chat title at the top <input type="checkbox" class="switch" data-option="heading"></label>
+        <label class="option">“You” / “ChatGPT” labels <input type="checkbox" class="switch" data-option="labels"></label>
+        <label class="option">Line between messages <input type="checkbox" class="switch" data-option="dividers"></label>
+        <label class="option">Each AI reply on a new page <input type="checkbox" class="switch" data-option="newPage"></label>
+        <label class="option">Font size
+          <select data-option="fontSize">
+            <option value="10">10 pt</option>
+            <option value="11">11 pt</option>
+            <option value="12">12 pt</option>
+            <option value="13">13 pt</option>
+            <option value="14">14 pt</option>
+          </select>
+        </label>
+        <button type="button" id="raw" title="Saves this chat's raw data to your Downloads, for fixing export bugs">Save raw chat data (bug report)</button>
+      </div>
+    </details>
+
+    <p class="hint">Click to tick or untick. Drag across several, or Shift+click for a range.</p>
+    <ol id="list"></ol>
+  </aside>
+
+  <main id="preview">
+    <div id="notice" hidden></div>
+    <article id="sheet"></article>
+  </main>
+
+  <script src="vendor/marked.min.js"></script>
+  <script src="vendor/purify.min.js"></script>
+  <script src="vendor/katex.min.js"></script>
+  <script src="vendor/highlight.min.js"></script>
+  <script src="fetcher.js"></script>
+  <script src="vendor/icons.js"></script>
+  <script src="expr.js"></script>
+  <script src="charts.js"></script>
+  <script src="components.js"></script>
+  <script src="render.js"></script>
+  <script src="export.js"></script>
+</body>
+</html>
